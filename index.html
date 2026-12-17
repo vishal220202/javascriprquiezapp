@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <title>Quiz App</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: Arial, sans-serif;
+      }
+
+      .quiz-card {
+        width: 100%;
+        max-width: 550px;
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .quiz-header {
+        background: #ffffff;
+        padding: 25px 30px 10px;
+      }
+
+      .quiz-header h6 {
+        color: #764ba2;
+        font-weight: bold;
+      }
+
+      .progress {
+        height: 8px;
+        border-radius: 20px;
+      }
+
+      .progress-bar {
+        background: linear-gradient(90deg, #667eea, #764ba2);
+      }
+
+      .quiz-body {
+        padding: 30px;
+      }
+
+      .question-number {
+        color: #764ba2;
+        font-size: 14px;
+        font-weight: bold;
+      }
+
+      .question {
+        font-size: 24px;
+        font-weight: 700;
+        color: #252542;
+        margin: 15px 0 25px;
+      }
+
+      .answer-option {
+        display: block;
+        padding: 15px 18px;
+        border: 2px solid #e9e9f0;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .answer-option:hover {
+        border-color: #764ba2;
+        background: #f8f5ff;
+      }
+
+      .answer-option input {
+        margin-right: 12px;
+        accent-color: #764ba2;
+      }
+
+      .next-btn {
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 35px;
+        font-weight: bold;
+      }
+
+      .next-btn:hover {
+        color: white;
+        opacity: 0.9;
+      }
+
+      .quiz-footer {
+        background: #f8f8fc;
+        padding: 15px 30px;
+        color: #777;
+        font-size: 13px;
+      }
+
+      .result-good {
+        border-top: 6px solid #198754 !important;
+        background: #f0fff6;
+      }
+
+      .result-good #percentage {
+        color: #198754;
+      }
+
+      .result-good .result-message {
+        color: #198754;
+        background: #d1eedd;
+        padding: 12px;
+        border-radius: 10px;
+      }
+
+      /* Average Result */
+      .result-average {
+        border-top: 6px solid #fd7e14 !important;
+        background: #fffaf2;
+      }
+
+      .result-average #percentage {
+        color: #fd7e14;
+      }
+
+      .result-average .result-message {
+        color: #b85c00;
+        background: #ffebcc;
+        padding: 12px;
+        border-radius: 10px;
+      }
+
+      .result-fail {
+        border-top: 6px solid #dc3545 !important;
+        background: #fff5f5;
+      }
+
+      .result-fail #percentage {
+        color: #dc3545;
+      }
+
+      .result-fail .result-message {
+        color: #dc3545;
+        background: #f8d7da;
+        padding: 12px;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12">
+          <div class="card quiz-card mx-auto">
+            <div class="quiz-header">
+              <div
+                class="d-flex justify-content-between align-items-center mb-3"
+              >
+                <h6 class="mb-0">📝 QUIZ TIME</h6>
+                <span class="badge bg-primary">JAVASCRIPT</span>
+              </div>
+
+              <div class="d-flex justify-content-between mb-2">
+                <small class="text-muted">Your Progress</small>
+                <small class="fw-bold">1 / 20</small>
+              </div>
+
+              <div class="progress">
+                <div class="progress-bar" style="width: 10%"></div>
+              </div>
+            </div>
+
+            <div class="quiz-body">
+              <span class="question-number" id="questionumber"
+                >QUESTION 01</span
+              >
+
+              <h3 class="question" id="question">What is HTML?</h3>
+
+              <div class="answers" id="answers">
+                <label class="answer-option">
+                  <input type="radio" name="answer" />
+                  Hyper Text Markup Language
+                </label>
+
+                <label class="answer-option">
+                  <input type="radio" name="answer" />
+                  High Text Machine Language
+                </label>
+
+                <label class="answer-option">
+                  <input type="radio" name="answer" />
+                  Hyper Transfer Markup Language
+                </label>
+
+                <label class="answer-option">
+                  <input type="radio" name="answer" />
+                  Home Tool Markup Language
+                </label>
+              </div>
+
+              <div
+                class="d-flex justify-content-between align-items-center mt-4"
+              >
+                <small class="text-muted">Select one answer</small>
+
+                <div>
+                  <button class="next-btn" onclick="quizResult()">
+                    Submit
+                  </button>
+
+                  <button class="next-btn" onclick="nextQuestion()">
+                    Next →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-footer d-flex justify-content-between">
+              <span>Quiz Application</span>
+              <span>Good Luck! 🎯</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div
+      class="modal fade"
+      id="resultModal"
+      tabindex="-1"
+      aria-labelledby="resultModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-header border-0">
+            <h5 class="modal-title w-100" id="resultModalLabel">Quiz Result</h5>
+          </div>
+
+          <div class="modal-body">
+            <h1 id="percentage">80%</h1>
+
+            <p class="text-muted">Your Score</p>
+
+            <div class="row mt-4">
+              <div class="col-4">
+                <h4 id="totalQuestions">5</h4>
+                <small>Total</small>
+              </div>
+
+              <div class="col-4">
+                <h4 class="text-success" id="correctAnswers">4</h4>
+                <small>Correct</small>
+              </div>
+
+              <div class="col-4">
+                <h4 class="text-danger" id="wrongAnswers">1</h4>
+                <small>Wrong</small>
+              </div>
+            </div>
+
+            <h5 class="mt-4 result-message" id="resultMessage">Great Job!</h5>
+          </div>
+
+          <div class="modal-footer justify-content-center border-0">
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="location.reload()"
+            >
+              Try Again
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
